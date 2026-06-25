@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ECO-FUTURE | 绿色科技与可持续发展一站式解决方案</title>
+    <style>
+        /* 全局样式重置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Helvetica Neue", Helvetica, Arial, "Microsoft YaHei", sans-serif;
+        }
+
+        body {
+            color: #2D3748;
+            background-color: #FFFFFF;
+            line-height: 1.6;
+        }
+
+        /* 环保主题颜色全局变量 */
+        :root {
+            --forest-green: #0A4D2E;    /* 深森林绿：代表生态沉稳 */
+            --emerald-green: #10B981;   /* 翡翠绿：代表生机与科技 */
+            --mint-green: #A7F3D0;      /* 薄荷绿：用于高亮与点缀 */
+            --eco-bg: #F4F9F6;          /* 环保浅绿灰底色 */
+            --text-dark: #1F2937;
+            --text-gray: #6B7280;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* 1. 导航栏 */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 15px rgba(10, 77, 46, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo-box .logo-main {
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .logo-box .logo-main .g-t { color: var(--forest-green); }
+        .logo-box .logo-main .b-t { color: var(--emerald-green); }
+
+        .logo-box .logo-sub {
+            font-size: 11px;
+            color: var(--text-gray);
+            font-weight: 600;
+            margin-top: 2px;
+            letter-spacing: 2px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: bold;
+            font-size: 15px;
+            transition: color 0.3s;
+            position: relative;
+            padding-bottom: 5px;
+        }
+
+        nav ul li a:hover, nav ul li a.active {
+            color: var(--emerald-green);
+        }
+
+        nav ul li a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--emerald-green);
+            border-radius: 2px;
+        }
+
+        /* 2. 纯净生态 Banner 横幅 */
+        .banner {
+            height: 500px;
+            /* 采用带有大自然光影的环保高清无版权图片，配合森林绿渐变遮罩 */
+            background: linear-gradient(rgba(10, 77, 46, 0.7), rgba(0, 0, 0, 0.3)), 
+                        url('https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        .banner-text {
+            max-width: 800px;
+            color: #ffffff;
+        }
+
+        .banner-text h1 {
+            font-size: 60px;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 15px;
+            text-shadow: 0 3px 6px rgba(0,0,0,0.2);
+        }
+
+        .banner-text h1 .green-l { color: var(--mint-green); }
+        .banner-text h1 .emerald-l { color: #34D399; }
+
+        .banner-text p {
+            font-size: 36px;
+            font-weight: 600;
+            opacity: 0.95;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        /* 3. 减碳足迹里程碑数据 (新元素) */
+        .eco-counter-bar {
+            background-color: var(--eco-bg);
+            padding: 40px 0;
+            border-bottom: 1px solid rgba(16, 185, 129, 0.1);
+        }
+
+        .counter-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            text-align: center;
+        }
+
+        .counter-item h3 {
+            font-size: 36px;
+            color: var(--forest-green);
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .counter-item p {
+            font-size: 14px;
+            color: var(--text-gray);
+            font-weight: 600;
+        }
+
+        /* 4. 公用章节标题 */
+        .section-title {
+            text-align: center;
+            margin: 70px 0 40px;
+        }
+
+        .section-title h2 {
+            font-size: 28px;
+            color: var(--forest-green);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .section-title h2::after {
+            content: '🌱';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 16px;
+        }
+
+        /* 5. 绿色服务矩阵 */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 5px;
+        }
+
+        .service-card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 45px 35px;
+            text-align: center;
+            box-shadow: 0 4px 25px rgba(10, 77, 46, 0.03);
+            border: 1px solid #E5E7EB;
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(16, 185, 129, 0.12);
+            border-color: var(--emerald-green);
+        }
+
+        .service-icon {
+            font-size: 44px;
+            margin-bottom: 25px;
+            display: inline-block;
+            background: var(--eco-bg);
+            width: 80px;
+            height: 80px;
+            line-height: 80px;
+            border-radius: 50%;
+        }
+
+        .service-card h3 {
+            font-size: 20px;
+            color: var(--forest-green);
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .service-card p {
+            font-size: 14px;
+            color: var(--text-gray);
+            margin-bottom: 6px;
+        }
+
+        /* 6. 可持续认证与环保技术展示 */
+        .equip-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 70px;
+        }
+
+        .equip-card {
+            text-align: center;
+            background: var(--eco-bg);
+            padding: 25px 15px;
+            border-radius: 8px;
+            border: 1px solid rgba(16, 185, 129, 0.05);
+        }
+
+        .equip-img-wrapper {
+            background-color: #FFFFFF;
+            border-radius: 6px;
+            height: 140px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+        }
+
+        .equip-placeholder {
+            font-size: 38px;
+        }
+
+        .equip-card h4 {
+            font-size: 15px;
+            color: var(--text-dark);
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .equip-card p {
+            font-size: 12px;
+            color: var(--text-gray);
+        }
+
+        /* 7. 特色绿色保障与微信条 */
+        .features-bar {
+            background-color: var(--forest-green);
+            color: #fff;
+            padding: 40px 0;
+            background-image: radial-gradient(circle at 90% 10%, rgba(16, 185, 129, 0.2) 0%, transparent 40%);
+        }
+
+        .features-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex: 1;
+        }
+
+        .feature-icon {
+            font-size: 36px;
+            opacity: 0.95;
+            background: rgba(255,255,255,0.1);
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+        }
+
+        .feature-text h5 {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 4px;
+            color: var(--mint-green);
+        }
+
+        .feature-text p {
+            font-size: 13px;
+            opacity: 0.85;
+            white-space: nowrap;
+        }
+
+        .wechat-box {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-left: 1px solid rgba(255,255,255,0.15);
+            padding-left: 40px;
+        }
+
+        .qr-code {
+            width: 85px;
+            height: 85px;
+            background-color: #fff;
+            padding: 6px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        
+        .qr-placeholder {
+            width: 100%;
+            height: 100%;
+            /* 极简环保风二维码占位点阵 */
+            background: radial-gradient(circle, var(--forest-green) 20%, transparent 20%),
+                        radial-gradient(circle, var(--forest-green) 20%, transparent 20%);
+            background-size: 8px 8px;
+            background-position: 0 0, 4px 4px;
+            border: 1px solid #E5E7EB;
+        }
+
+        .wechat-text h5 {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+
+        .wechat-text p {
+            font-size: 13px;
+            opacity: 0.85;
+            line-height: 1.5;
+            white-space: nowrap;
+        }
+
+        /* 8. 环保页脚 */
+        footer {
+            background-color: #FFFFFF;
+            padding: 40px 0;
+            border-top: 1px solid #ECECEC;
+        }
+
+        .footer-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-logo .logo-main {
+            font-size: 22px;
+            font-weight: bold;
+        }
+        .footer-logo .logo-main .g-t { color: var(--forest-green); }
+        .footer-logo .logo-main .b-t { color: var(--emerald-green); }
+
+        .footer-logo .logo-sub {
+            font-size: 11px;
+            font-weight: bold;
+            color: var(--text-gray);
+            margin-top: 4px;
+        }
+
+        .footer-info {
+            display: flex;
+            gap: 40px;
+            font-size: 14px;
+            color: var(--text-dark);
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .info-icon {
+            color: var(--emerald-green);
+            font-weight: bold;
+        }
+
+        /* 9. 响应式适配 */
+        @media (max-width: 992px) {
+            .services-grid { grid-template-columns: repeat(2, 1fr); }
+            .equip-grid { grid-template-columns: repeat(2, 1fr); }
+            .counter-grid { grid-template-columns: repeat(2, 1fr); gap: 30px; }
+            .features-container { flex-direction: column; gap: 30px; align-items: flex-start; }
+            .wechat-box { border-left: none; padding-left: 0; }
+            .feature-text p, .wechat-text p { white-space: normal; }
+            .footer-container { flex-direction: column; gap: 30px; text-align: center; }
+            .footer-info { flex-direction: column; gap: 12px; }
+        }
+
+        @media (max-width: 768px) {
+            nav { display: none; }
+            .services-grid, .equip-grid { grid-template-columns: 1fr; }
+            .banner-text h1 { font-size: 38px; }
+            .banner-text p { font-size: 24px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-container">
+            <div class="logo-box">
+                <div class="logo-main"><span class="g-t">ECO</span><span class="b-t">FUTURE</span></div>
+                <div class="logo-sub">绿色科技与可持续发展一站式服务</div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="active">生态首页</a></li>
+                    <li><a href="#">绿色技术</a></li>
+                    <li><a href="#">低碳成果</a></li>
+                    <li><a href="#">环境宣言</a></li>
+                    <li><a href="#">关于我们</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="banner">
+        <div class="container">
+            <div class="banner-text">
+                <h1>
+                    <span class="green-l">绿色科技</span> <span class="emerald-l">驱动未来</span>
+                </h1>
+                <p>
+                    践行100%可持续发展的低碳生态解决方案
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="eco-counter-bar">
+        <div class="container counter-grid">
+            <div class="counter-item">
+                <h3>100%</h3>
+                <p>可再生能源应用率</p>
+            </div>
+            <div class="counter-item">
+                <h3>3,500 吨</h3>
+                <p>年均碳排放减少量</p>
+            </div>
+            <div class="counter-item">
+                <h3>98.5%</h3>
+                <p>材料循环回收利用率</p>
+            </div>
+            <div class="counter-item">
+                <h3>零污染</h3>
+                <p>全面贯彻无害化生产</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="container">
+        <div class="section-title">
+            <h2>核心绿色生态服务</h2>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">🍃</div>
+                <h3>低碳制造与加工</h3>
+                <p>全线推行清洁能源供给</p>
+                <p>优化工艺流程，源头减少能耗</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">♻️</div>
+                <h3>循环经济解决方案</h3>
+                <p>全生命周期可回收材质应用</p>
+                <p>打造闭环式绿色产品生态链</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">📊</div>
+                <h3>碳中和咨询与认证</h3>
+                <p>精准的企业数字化碳盘查</p>
+                <p>定制化科学减碳与转型路径</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="container">
+        <div class="section-title">
+            <h2>国际环保标准与认证</h2>
+        </div>
+        <div class="equip-grid">
+            <div class="equip-card">
+                <div class="equip-img-wrapper">
+                    <div class="equip-placeholder">🌍</div>
+                </div>
+                <h4>ISO 14001</h4>
+                <p>国际环境管理体系认证</p>
+            </div>
+            <div class="equip-card">
+                <div class="equip-img-wrapper">
+                    <div class="equip-placeholder">⚡</div>
+                </div>
+                <h4>LEED 绿色建筑</h4>
+                <p>零能耗低碳生产基地</p>
+            </div>
+            <div class="equip-card">
+                <div class="equip-img-wrapper">
+                    <div class="equip-placeholder">🌿</div>
+                </div>
+                <h4>RoHS / REACH</h4>
+                <p>100% 无害化绿色环保制程</p>
+            </div>
+            <div class="equip-card">
+                <div class="equip-img-wrapper">
+                    <div class="equip-placeholder">📦</div>
+                </div>
+                <h4>FSC 森林认证</h4>
+                <p>全降解/全循环生态包装材料</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="features-bar">
+        <div class="container features-container">
+            <div class="feature-item">
+                <div class="feature-icon">☀️</div>
+                <div class="feature-text">
+                    <h5>纯绿色电力</h5>
+                    <p>生产基地全面采用清洁光伏发电</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">💧</div>
+                <div class="feature-text">
+                    <h5>水资源零浪费</h5>
+                    <p>先进的工业废水分级循环净化系统</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">🌳</div>
+                <div class="feature-text">
+                    <h5>生态林业共建</h5>
+                    <p>每项订单收益均将投入碳汇造林项目</p>
+                </div>
+            </div>
+            <div class="wechat-box">
+                <div class="qr-code">
+                    <div class="qr-placeholder"></div>
+                </div>
+                <div class="wechat-text">
+                    <h5>绿色合作咨询</h5>
+                    <p>扫一扫加入低碳行动</p>
+                    <p>获取可持续升级方案</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-container">
+            <div class="footer-logo">
+                <div class="logo-main"><span class="g-t">ECO</span><span class="b-t">FUTURE</span></div>
+                <div class="logo-sub">用绿色技术，向地球致敬</div>
+            </div>
+            <div class="footer-info">
+                <div class="info-item">
+                    <span class="info-icon">📞</span>
+                    <span>400-XXX-XXXX</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-icon">✉</span>
+                    <span>eco@ecofuture.com</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-icon">📍</span>
+                    <span>国家级高新技术绿色低碳示范园区</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
